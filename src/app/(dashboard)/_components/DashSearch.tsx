@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { CloseCircle, SearchNormal1 } from "iconsax-reactjs";
 
 type CaseHit = { id: string; name: string; mrn: string; status: string };
 type ReportHit = {
@@ -84,10 +85,7 @@ export function DashSearch() {
 
   return (
     <div className="dash-search" ref={rootRef}>
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="1.8" />
-        <path d="M16 16L20 20" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      </svg>
+      <SearchNormal1 size={18} color="currentColor" variant="Linear" />
       <input
         type="search"
         placeholder="Search cases and reports"
@@ -116,14 +114,7 @@ export function DashSearch() {
           aria-label="Clear search"
           onClick={clear}
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path
-              d="M6 6l12 12M18 6L6 18"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-            />
-          </svg>
+          <CloseCircle size={16} color="currentColor" variant="Linear" />
         </button>
       ) : null}
 

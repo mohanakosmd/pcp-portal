@@ -1,3 +1,5 @@
+import { ShieldTick } from "iconsax-reactjs";
+
 import "@/styles/auth.css";
 
 export default function AuthLayout({
@@ -31,18 +33,7 @@ export default function AuthLayout({
           </h1>
           <div className="auth-security">
             <div className="auth-security__icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M12 2L20 5V11C20 16 16.5 20.5 12 22C7.5 20.5 4 16 4 11V5L12 2Z"
-                  fill="#6a50d8"
-                />
-                <path
-                  d="M12 7V17M8 11H16"
-                  stroke="#ffffff"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                />
-              </svg>
+              <ShieldTick size={22} color="#ffffff" variant="Bold" />
             </div>
             <div className="auth-security__text">
               <span>SECURITY STANDARD</span>

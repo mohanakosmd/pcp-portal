@@ -3,10 +3,63 @@ import { NextResponse } from "next/server";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-// Proxies the public NPI-registry search Cloud Function so the browser doesn't
-// have to deal with cross-origin requests. Returns the upstream JSON as-is.
-const NPI_SEARCH_URL =
-  "https://us-central1-aigicare-hipaa.cloudfunctions.net/npiSearch";
+// Queries the public CMS NPPES NPI registry directly. The previous proxy
+// target (the npiSearch Cloud Function) is no longer reachable, and the
+// upstream registry needs no credentials.
+const NPPES_URL = "https://npiregistry.cms.hhs.gov/api/";
+
+type NppesAddress = {
+  address_purpose?: string;
+  city?: string;
+  state?: string;
+  postal_code?: string;
+  telephone_number?: string;
+};
+
+type NppesResult = {
+  number?: string | number;
+  basic?: {
+    first_name?: string;
+    last_name?: string;
+    organization_name?: string;
+    credential?: string;
+  };
+  taxonomies?: { desc?: string; primary?: boolean }[];
+  addresses?: NppesAddress[];
+};
+
+function mapAddress(addr: NppesAddress | undefined) {
+  if (!addr) return undefined;
+  return {
+    city: addr.city,
+    state: addr.state,
+    postalCode: addr.postal_code?.slice(0, 5),
+    phone: addr.telephone_number,
+  };
+}
+
+function mapResult(r: NppesResult) {
+  const basic = r.basic ?? {};
+  const firstName = basic.first_name?.trim();
+  const lastName = basic.last_name?.trim();
+  const fullName =
+    basic.organization_name?.trim() ||
+    [firstName, lastName].filter(Boolean).join(" ") ||
+    undefined;
+  const primaryTax = r.taxonomies?.find((t) => t.primary) ?? r.taxonomies?.[0];
+  const byPurpose = (p: string) =>
+    r.addresses?.find((a) => a.address_purpose === p);
+  return {
+    npi: String(r.number ?? ""),
+    firstName,
+    lastName,
+    fullName,
+    credential: basic.credential,
+    specialty: primaryTax?.desc,
+    practiceAddress: mapAddress(byPurpose("LOCATION") ?? r.addresses?.[0]),
+    mailingAddress: mapAddress(byPurpose("MAILING")),
+  };
+}
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -30,22 +83,25 @@ export async function GET(request: Request) {
     );
   }
 
-  const params = new URLSearchParams({ limit });
+  const params = new URLSearchParams({ version: "2.1", limit });
   if (number) {
-    params.set("npi_number", number);
+    params.set("number", number);
   } else {
-    if (firstName) params.set("first_name", firstName);
+    if (firstName) {
+      params.set("first_name", firstName);
+      params.set("use_first_name_alias", "True");
+    }
     if (lastName) params.set("last_name", lastName);
     if (state) params.set("state", state);
   }
 
   try {
-    const res = await fetch(`${NPI_SEARCH_URL}?${params.toString()}`, {
+    const res = await fetch(`${NPPES_URL}?${params.toString()}`, {
       headers: { Accept: "application/json" },
       cache: "no-store",
     });
     const text = await res.text();
-    let data: unknown = null;
+    let data: { results?: NppesResult[] } | null = null;
     try {
       data = JSON.parse(text);
     } catch {
@@ -57,7 +113,8 @@ export async function GET(request: Request) {
         { status: 502 }
       );
     }
-    return NextResponse.json(data);
+    const results = (data.results ?? []).map(mapResult);
+    return NextResponse.json({ results });
   } catch (err) {
     console.error("[npi-search] error:", err);
     return NextResponse.json(

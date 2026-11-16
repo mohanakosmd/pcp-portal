@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Notification as NotificationIcon } from "iconsax-reactjs";
 
 type Notification = {
   id: string;
@@ -141,19 +142,7 @@ export function NotificationBell() {
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
       >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path
-            d="M6 10C6 7.79 7.79 6 10 6H14C16.21 6 18 7.79 18 10V15L20 17H4L6 15V10Z"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M10 20C10 21.1 10.9 22 12 22C13.1 22 14 21.1 14 20"
-            stroke="currentColor"
-            strokeWidth="1.8"
-          />
-        </svg>
+        <NotificationIcon size={21} color="currentColor" variant="Linear" />
         {unreadCount > 0 ? (
           <span className="notif__badge" aria-hidden="true">
             {unreadCount > 99 ? "99+" : unreadCount}

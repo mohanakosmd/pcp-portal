@@ -1,3 +1,5 @@
+import { ShieldTick } from "iconsax-reactjs";
+
 export function DashFooter() {
   return (
     <footer className="dash-page-footer" role="contentinfo">
@@ -9,22 +11,12 @@ export function DashFooter() {
             className="dash-page-footer__hipaa"
             aria-label="HIPAA compliant and security"
           >
-            <svg
+            <ShieldTick
               className="dash-page-footer__lock"
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M12 2a5 5 0 00-5 5v3H6a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2v-8a2 2 0 00-2-2h-1V7a5 5 0 00-5-5z"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinejoin="round"
-              />
-              <path d="M12 14v2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-            </svg>
+              size={15}
+              color="currentColor"
+              variant="Linear"
+            />
             HIPAA Compliant &amp; Security
           </span>
           <span className="dash-page-footer__sep" aria-hidden="true" />

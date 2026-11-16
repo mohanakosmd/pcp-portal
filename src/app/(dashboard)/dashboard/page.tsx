@@ -1,4 +1,10 @@
 import Link from "next/link";
+import {
+  ClipboardText,
+  Refresh,
+  Send2,
+  TickCircle,
+} from "iconsax-reactjs";
 
 import { LocalTime } from "@/app/(dashboard)/_components/LocalTime";
 import { readSessionUserId } from "@/lib/auth";
@@ -172,17 +178,7 @@ async function loadDashboardData(): Promise<DashboardData> {
   }
 }
 
-const sendArrow = (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <path
-      d="M5 12h14M12 5l7 7-7 7"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
+const sendArrow = <Send2 size={15} color="currentColor" variant="Linear" />;
 
 export default async function DashboardPage() {
   const { recent: recentRequests, stats } = await loadDashboardData();
@@ -200,46 +196,11 @@ export default async function DashboardPage() {
 
       <div className="dash-kpi-grid">
         <article className="dash-kpi dash-kpi--total">
-          <div className="dash-kpi__mini dash-kpi__mini--total" aria-hidden="true">
-            <svg
-              className="dash-kpi__spark"
-              viewBox="0 0 52 62"
-              width="52"
-              height="62"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <rect x="2" y="34" width="8" height="24" rx="2" fill="#003672" />
-              <rect x="13" y="26" width="8" height="32" rx="2" fill="#024d9c" />
-              <rect x="24" y="18" width="8" height="40" rx="2" fill="#2563eb" />
-              <rect x="35" y="30" width="8" height="28" rx="2" fill="#6366f1" />
-              <rect x="44" y="40" width="6" height="18" rx="2" fill="#94a3b8" opacity="0.8" />
-            </svg>
-          </div>
           <div className="dash-kpi__body">
             <div className="dash-kpi__head">
               <div className="dash-kpi__label">My requests</div>
               <div className="dash-kpi__icon dash-kpi__icon--navy" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                  <path
-                    d="M8 6H6a2 2 0 00-2 2v11a2 2 0 002 2h12a2 2 0 002-2V8a2 2 0 00-2-2h-2"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M8 6a2 2 0 012-2h4a2 2 0 012 2H8z"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M9 12h6M9 16h4"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                  />
-                </svg>
+                <ClipboardText size={20} color="currentColor" variant="Linear" />
               </div>
             </div>
             <div className="dash-kpi__value">{stats.total}</div>
@@ -261,55 +222,11 @@ export default async function DashboardPage() {
 
         <Link className="dash-kpi-link" href="/cases">
         <article className="dash-kpi dash-kpi--progress">
-          <div className="dash-kpi__mini dash-kpi__mini--progress" aria-hidden="true">
-            <svg
-              className="dash-kpi__spark"
-              viewBox="0 0 54 62"
-              width="54"
-              height="62"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <circle cx="27" cy="31" r="20" fill="none" stroke="#e0e7ff" strokeWidth="6" />
-              <circle
-                cx="27"
-                cy="31"
-                r="20"
-                fill="none"
-                stroke="url(#kpi-prog-grad)"
-                strokeWidth="6"
-                strokeLinecap="round"
-                strokeDasharray="88 126"
-                transform="rotate(-90 27 31)"
-              />
-              <defs>
-                <linearGradient
-                  id="kpi-prog-grad"
-                  x1="7"
-                  y1="31"
-                  x2="47"
-                  y2="31"
-                  gradientUnits="userSpaceOnUse"
-                >
-                  <stop stopColor="#2563eb" />
-                  <stop offset="1" stopColor="#7c3aed" />
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
           <div className="dash-kpi__body">
             <div className="dash-kpi__head">
               <div className="dash-kpi__label">In progress</div>
               <div className="dash-kpi__icon dash-kpi__icon--info" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                  <path
-                    d="M21 12a9 9 0 11-3.15-7.07M21 3v5h-5"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
+                <Refresh size={20} color="currentColor" variant="Linear" />
               </div>
             </div>
             <div className="dash-kpi__value">{stats.inProgress}</div>
@@ -321,56 +238,11 @@ export default async function DashboardPage() {
 
         <Link className="dash-kpi-link" href="/reports">
         <article className="dash-kpi dash-kpi--completed">
-          <div className="dash-kpi__mini dash-kpi__mini--completed" aria-hidden="true">
-            <svg
-              className="dash-kpi__spark"
-              viewBox="0 0 54 62"
-              width="54"
-              height="62"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <circle cx="27" cy="31" r="20" fill="none" stroke="#dcfce7" strokeWidth="6" />
-              <circle
-                cx="27"
-                cy="31"
-                r="20"
-                fill="none"
-                stroke="url(#kpi-done-grad)"
-                strokeWidth="6"
-                strokeLinecap="round"
-                strokeDasharray="103 126"
-                transform="rotate(-90 27 31)"
-              />
-              <defs>
-                <linearGradient
-                  id="kpi-done-grad"
-                  x1="7"
-                  y1="31"
-                  x2="47"
-                  y2="31"
-                  gradientUnits="userSpaceOnUse"
-                >
-                  <stop stopColor="#16a34a" />
-                  <stop offset="1" stopColor="#059669" />
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
           <div className="dash-kpi__body">
             <div className="dash-kpi__head">
               <div className="dash-kpi__label">Completed</div>
               <div className="dash-kpi__icon dash-kpi__icon--ok" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                  <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8" />
-                  <path
-                    d="M8 12l2.5 2.5L16 9"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
+                <TickCircle size={20} color="currentColor" variant="Linear" />
               </div>
             </div>
             <div className="dash-kpi__value">{stats.completed}</div>

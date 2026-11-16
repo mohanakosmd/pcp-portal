@@ -20,22 +20,22 @@ env:
   # --- Public Firebase web config (safe to commit) ---------------------------
   # NEXT_PUBLIC_* must be available at BUILD (Next.js inlines them) and RUNTIME.
   - variable: NEXT_PUBLIC_FIREBASE_API_KEY
-    value: AIzaSyBoNdhbDRJi2WQOnHfj3hXL9tEcovcSl2I
+    value: AIzaSyCobnTuL8TGwouvokeOB4Cs9_R4aCx8VKE
     availability: [BUILD, RUNTIME]
   - variable: NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
-    value: aigicare-hipaa.firebaseapp.com
+    value: aigicare-prod.firebaseapp.com
     availability: [BUILD, RUNTIME]
   - variable: NEXT_PUBLIC_FIREBASE_PROJECT_ID
-    value: aigicare-hipaa
+    value: aigicare-prod
     availability: [BUILD, RUNTIME]
   - variable: NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET
-    value: aigicare-hipaa.firebasestorage.app
+    value: aigicare-prod.firebasestorage.app
     availability: [BUILD, RUNTIME]
   - variable: NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID
-    value: "102659401847"
+    value: "959932859043"
     availability: [BUILD, RUNTIME]
   - variable: NEXT_PUBLIC_FIREBASE_APP_ID
-    value: 1:102659401847:web:02982fac03c2d75aaf3e72
+    value: 1:959932859043:web:36f817b73d6efda946f516
     availability: [BUILD, RUNTIME]
 
   # Public base URL for absolute links in notification emails.

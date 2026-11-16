@@ -14,6 +14,15 @@ import {
   type SetStateAction,
 } from "react";
 
+import {
+  ArrowLeft,
+  Clock,
+  DocumentUpload,
+  InfoCircle,
+  ShieldTick,
+  Timer1,
+} from "iconsax-reactjs";
+
 import { ageFromDob } from "@/lib/age";
 import { formatUsPhone, isValidUsPhone } from "@/lib/phone";
 import { US_STATES, phoneStateMismatch, usStateName } from "@/lib/us-area-codes";
@@ -1159,6 +1168,7 @@ export function CreateCaseForm({
 
   return (
     <main className="create-case-main" id="main" ref={mainRef}>
+      <div className="cc-rail">
       <div className="dash-page-head">
         <h1>Create New Case</h1>
         <p className="cc-page-lede">
@@ -1168,44 +1178,19 @@ export function CreateCaseForm({
         <ul className="cc-form-trust" aria-label="Form benefits">
           <li className="cc-form-trust__item">
             <span className="cc-form-trust__icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M12 2L20 5V11C20 16 16.5 20.5 12 22C7.5 20.5 4 16 4 11V5L12 2Z"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M9 12l2 2 4-4"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+              <ShieldTick size={16} color="currentColor" variant="Linear" />
             </span>
             <span>HIPAA-grade encryption</span>
           </li>
           <li className="cc-form-trust__item">
             <span className="cc-form-trust__icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                <path d="M12 6v6l4 2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.6" />
-              </svg>
+              <Clock size={16} color="currentColor" variant="Linear" />
             </span>
             <span>Save draft anytime</span>
           </li>
           <li className="cc-form-trust__item">
             <span className="cc-form-trust__icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M9 11H5a2 2 0 00-2 2v6a2 2 0 002 2h14a2 2 0 002-2v-6a2 2 0 00-2-2h-4M9 11V9a3 3 0 116 0v2M9 11h6"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+              <Timer1 size={16} color="currentColor" variant="Linear" />
             </span>
             <span>About 5 minutes to finish</span>
           </li>
@@ -1277,6 +1262,7 @@ export function CreateCaseForm({
             style={{ width: `${progressPercent}%` }}
           />
         </div>
+      </div>
       </div>
 
       <form
@@ -1404,15 +1390,7 @@ export function CreateCaseForm({
               disabled={currentStep === 1 || saving}
               onClick={handlePrev}
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path
-                  d="M15 18l-6-6 6-6"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+              <ArrowLeft size={17} color="currentColor" variant="Linear" />
               Previous step
             </button>
           </div>
@@ -2069,15 +2047,7 @@ function Step2Panel({
             </div>
 
             <div className="cc-banner cc-banner--step2 cc-banner--highlight">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8" />
-                <path
-                  d="M12 10V16M12 8V8.01"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                />
-              </svg>
+              <InfoCircle size={19} color="currentColor" variant="Linear" />
               <span>
                 Describe the reason for consultation. You can use Speak-to-Text or type
                 manually.
@@ -2376,10 +2346,7 @@ function DocumentsSection({
       </div>
 
       <p className="cc-doc-tip">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M12 16v-4M12 8h.01" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-          <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.6" />
-        </svg>
+        <InfoCircle size={16} color="currentColor" variant="Linear" />
         Files are encrypted when you upload. Max 5 MB per file.
       </p>
 
@@ -2394,15 +2361,7 @@ function DocumentsSection({
       >
         <div className="cc-drop__content">
           <span className="cc-drop__icon" aria-hidden="true">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
-              <path
-                d="M12 15V3m0 0l4 4m-4-4L8 7M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+            <DocumentUpload size={38} color="currentColor" variant="Linear" />
           </span>
           <strong>Medical Records, Lab Investigations &amp; other attachments</strong>
           <p>

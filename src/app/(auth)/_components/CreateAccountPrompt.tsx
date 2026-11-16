@@ -3,6 +3,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import {
+  ArrowRight,
+  Eye,
+  EyeSlash,
+  SearchNormal1,
+  TickCircle,
+} from "iconsax-reactjs";
+
+import {
   DEFAULT_COUNTRY,
   ORDERED_COUNTRIES,
   type Country,
@@ -636,10 +644,7 @@ export function CreateAccountPrompt() {
                       </select>
                     </div>
                     <button className="btn-primary access-npi-search-btn" type="submit" disabled={npiLoading}>
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                        <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="1.8" />
-                        <path d="M16 16L20 20" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                      </svg>
+                      <SearchNormal1 size={16} color="currentColor" variant="Linear" />
                       {npiLoading ? "Searching…" : "Search"}
                     </button>
                   </div>
@@ -666,10 +671,7 @@ export function CreateAccountPrompt() {
                     </div>
                   </div>
                   <button className="btn-primary access-npi-search-btn" type="submit" disabled={npiLoading}>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                      <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="1.8" />
-                      <path d="M16 16L20 20" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                    </svg>
+                    <SearchNormal1 size={16} color="currentColor" variant="Linear" />
                     {npiLoading ? "Searching…" : "Search"}
                   </button>
                 </div>
@@ -972,34 +974,9 @@ export function CreateAccountPrompt() {
                     onClick={() => setShowPassword((v) => !v)}
                   >
                     {showPassword ? (
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                        <path d="M3 3L21 21" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                        <path
-                          d="M10.58 10.58C10.21 10.95 10 11.46 10 12C10 13.1 10.9 14 12 14C12.54 14 13.05 13.79 13.42 13.42"
-                          stroke="currentColor"
-                          strokeWidth="1.8"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                        <path
-                          d="M9.88 5.09C10.56 4.86 11.27 4.75 12 4.75C16.5 4.75 20.27 8.24 21.25 12C20.86 13.49 20.02 14.83 18.85 15.84M14.12 18.91C13.44 19.14 12.73 19.25 12 19.25C7.5 19.25 3.73 15.76 2.75 12C3.23 10.17 4.39 8.58 5.97 7.47"
-                          stroke="currentColor"
-                          strokeWidth="1.8"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
+                      <EyeSlash size={18} color="currentColor" variant="Linear" />
                     ) : (
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                        <path
-                          d="M2.75 12C3.73 8.24 7.5 4.75 12 4.75C16.5 4.75 20.27 8.24 21.25 12C20.27 15.76 16.5 19.25 12 19.25C7.5 19.25 3.73 15.76 2.75 12Z"
-                          stroke="currentColor"
-                          strokeWidth="1.8"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                        <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="1.8" />
-                      </svg>
+                      <Eye size={18} color="currentColor" variant="Linear" />
                     )}
                   </button>
                 </div>
@@ -1027,34 +1004,9 @@ export function CreateAccountPrompt() {
                     onClick={() => setShowConfirmPassword((v) => !v)}
                   >
                     {showConfirmPassword ? (
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                        <path d="M3 3L21 21" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                        <path
-                          d="M10.58 10.58C10.21 10.95 10 11.46 10 12C10 13.1 10.9 14 12 14C12.54 14 13.05 13.79 13.42 13.42"
-                          stroke="currentColor"
-                          strokeWidth="1.8"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                        <path
-                          d="M9.88 5.09C10.56 4.86 11.27 4.75 12 4.75C16.5 4.75 20.27 8.24 21.25 12C20.86 13.49 20.02 14.83 18.85 15.84M14.12 18.91C13.44 19.14 12.73 19.25 12 19.25C7.5 19.25 3.73 15.76 2.75 12C3.23 10.17 4.39 8.58 5.97 7.47"
-                          stroke="currentColor"
-                          strokeWidth="1.8"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
+                      <EyeSlash size={18} color="currentColor" variant="Linear" />
                     ) : (
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                        <path
-                          d="M2.75 12C3.73 8.24 7.5 4.75 12 4.75C16.5 4.75 20.27 8.24 21.25 12C20.27 15.76 16.5 19.25 12 19.25C7.5 19.25 3.73 15.76 2.75 12Z"
-                          stroke="currentColor"
-                          strokeWidth="1.8"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                        <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="1.8" />
-                      </svg>
+                      <Eye size={18} color="currentColor" variant="Linear" />
                     )}
                   </button>
                 </div>
@@ -1137,15 +1089,7 @@ export function CreateAccountPrompt() {
               ) : null}
               <button className="btn-primary" type="submit" disabled={submitting}>
                 <span>{submitting ? "Verifying…" : "Verify & Submit"}</span>
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                  <path
-                    d="M2.33334 7H11.6667M11.6667 7L7.00001 2.33333M11.6667 7L7.00001 11.6667"
-                    stroke="white"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
+                <ArrowRight size={15} color="#ffffff" variant="Linear" />
               </button>
               <button
                 type="button"
@@ -1164,16 +1108,7 @@ export function CreateAccountPrompt() {
           >
             <div className="access-form access-pending">
               <div className="access-pending__icon" aria-hidden="true">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
-                  <circle cx="12" cy="12" r="9" stroke="#16a34a" strokeWidth="1.8" />
-                  <path
-                    d="M8 12l2.5 2.5L16 9"
-                    stroke="#16a34a"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
+                <TickCircle size={52} color="#16a34a" variant="Bold" />
               </div>
               <h3 className="section-title section-title--left">Account created</h3>
               <p className="section-hint section-hint--left">

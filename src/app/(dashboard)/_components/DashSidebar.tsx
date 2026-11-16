@@ -2,6 +2,15 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import {
+  AddCircle,
+  ArrowLeft2,
+  DocumentText1,
+  FolderOpen,
+  Home2,
+  LogoutCurve,
+  ProfileCircle,
+} from "iconsax-reactjs";
 
 type NavItem = {
   href: string;
@@ -9,70 +18,33 @@ type NavItem = {
   icon: React.ReactNode;
 };
 
+const ICON_SIZE = 21;
+
 const primaryNav: NavItem[] = [
   {
     href: "/dashboard",
     label: "Home",
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path
-          d="M4 10.5L12 4L20 10.5V20H15V14H9V20H4V10.5Z"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinejoin="round"
-        />
-      </svg>
-    ),
+    icon: <Home2 size={ICON_SIZE} color="currentColor" variant="Linear" />,
   },
   {
     href: "/create-case",
     label: "Create New Case",
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8" />
-        <path d="M12 8V16M8 12H16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      </svg>
-    ),
+    icon: <AddCircle size={ICON_SIZE} color="currentColor" variant="Linear" />,
   },
   {
     href: "/cases",
     label: "Cases",
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M6 6H18V18H6V6Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-        <path d="M6 10H18" stroke="currentColor" strokeWidth="1.8" />
-      </svg>
-    ),
+    icon: <FolderOpen size={ICON_SIZE} color="currentColor" variant="Linear" />,
   },
   {
     href: "/reports",
     label: "Reports",
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path
-          d="M5 18V8L12 4L19 8V18H5Z"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinejoin="round"
-        />
-        <path d="M9 18V12H15V18" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-      </svg>
-    ),
+    icon: <DocumentText1 size={ICON_SIZE} color="currentColor" variant="Linear" />,
   },
   {
     href: "/profile",
     label: "My Profile",
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <circle cx="12" cy="8" r="4" stroke="currentColor" strokeWidth="1.8" />
-        <path
-          d="M4 20C4 16.6863 7.58172 14 12 14C16.4183 14 20 16.6863 20 20"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-        />
-      </svg>
-    ),
+    icon: <ProfileCircle size={ICON_SIZE} color="currentColor" variant="Linear" />,
   },
 ];
 
@@ -94,15 +66,7 @@ export function DashSidebar() {
           aria-expanded="true"
           aria-label="Collapse side navigation"
         >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path
-              d="M14 6L8 12L14 18"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
+          <ArrowLeft2 size={17} color="currentColor" variant="Linear" />
         </button>
       </div>
 
@@ -139,16 +103,7 @@ export function DashSidebar() {
             router.refresh();
           }}
         >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path
-              d="M14 6L8 12L14 18"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <path d="M8 12H20" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-          </svg>
+          <LogoutCurve size={19} color="currentColor" variant="Linear" />
           <span className="dash-nav__text">Logout</span>
         </a>
       </div>

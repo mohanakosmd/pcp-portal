@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { ArrowRight } from "iconsax-reactjs";
 
 const OTP_LENGTH = 6;
 // Visible countdown / resend cooldown. The code itself stays valid for the
@@ -219,15 +220,7 @@ export function ForgotPasswordOtpForm({ email }: { email: string }) {
           disabled={submitting}
         >
           <span>{submitting ? "Verifying…" : "Verify"}</span>
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-            <path
-              d="M2.33334 7H11.6667M11.6667 7L7.00001 2.33333M11.6667 7L7.00001 11.6667"
-              stroke="white"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
+          <ArrowRight size={15} color="#ffffff" variant="Linear" />
         </button>
       </form>
 

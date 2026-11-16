@@ -1,3 +1,5 @@
+import { HamburgerMenu } from "iconsax-reactjs";
+
 import { DashSearch } from "./DashSearch";
 import { NotificationBell } from "./NotificationBell";
 
@@ -33,14 +35,7 @@ export function DashTopbar({ name = "", email = "" }: { name?: string; email?: s
         aria-expanded="false"
         aria-controls="dash-sidebar"
       >
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path
-            d="M5 7H19M5 12H19M5 17H14"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-        </svg>
+        <HamburgerMenu size={22} color="currentColor" variant="Linear" />
       </button>
 
       <DashSearch />

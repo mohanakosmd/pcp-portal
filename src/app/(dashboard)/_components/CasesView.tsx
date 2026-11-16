@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
+import { ArrowDown2, Document, Warning2 } from "iconsax-reactjs";
+
 import { ageFromDob } from "@/lib/age";
 import type { CaseListItem, CaseListPillVariant } from "@/lib/cases";
 
@@ -300,15 +302,7 @@ export function CasesView({
               </span>
             </span>
             <span className="cases-saved__chevron" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M6 9l6 6 6-6"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+              <ArrowDown2 size={18} color="currentColor" variant="Linear" />
             </span>
           </button>
         </h2>
@@ -361,20 +355,7 @@ export function CasesView({
               {/* Sits directly above the action buttons: the case goes nowhere
                   until the PCP hands it to the MA. */}
               <p className="cases-disclaimer" role="note">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path
-                    d="M12 3.5L21 19.5H3L12 3.5Z"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M12 10V14M12 16.5V16.51"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                  />
-                </svg>
+                <Warning2 size={19} color="currentColor" variant="Linear" />
                 <span>
                   <strong>Disclaimer:</strong> This case is not forwarded automatically. The
                   PCP must click the <strong>Share With MA</strong> button below to send it
@@ -1845,15 +1826,7 @@ function DocCard({
         <img src={doc.url} alt={doc.fileName} loading="lazy" />
       ) : (
         <div className="cases-report-doc-card__filetype" aria-hidden="true">
-          <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
-            <path
-              d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9l-6-6z"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinejoin="round"
-            />
-            <path d="M14 3v6h6" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-          </svg>
+          <Document size={38} color="currentColor" variant="Linear" />
           <span>{(doc.fileName.split(".").pop() || "file").toUpperCase()}</span>
         </div>
       )}

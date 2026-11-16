@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import { CloseCircle, DocumentText } from "iconsax-reactjs";
+
 import { ageFromDob } from "@/lib/age";
 import type { GiSharedReport } from "@/lib/gi-reports";
 import { usStateName } from "@/lib/us-area-codes";
@@ -758,20 +760,7 @@ export function ReportsView({
               <header className="reports-paper__head">
                 <div className="reports-paper__title">
                   <span className="reports-paper__icon" aria-hidden="true">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                      <path
-                        d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9l-6-6z"
-                        stroke="currentColor"
-                        strokeWidth="1.7"
-                        strokeLinejoin="round"
-                      />
-                      <path
-                        d="M14 3v6h6M9 13h6M9 17h4"
-                        stroke="currentColor"
-                        strokeWidth="1.7"
-                        strokeLinecap="round"
-                      />
-                    </svg>
+                    <DocumentText size={19} color="currentColor" variant="Linear" />
                   </span>
                   <div>
                     <h2>Final Case Report</h2>
@@ -1034,14 +1023,7 @@ function ReportModal({
             aria-label="Close report preview"
             onClick={onClose}
           >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path
-                d="M6 6l12 12M18 6L6 18"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-              />
-            </svg>
+            <CloseCircle size={19} color="currentColor" variant="Linear" />
           </button>
         </header>
 
