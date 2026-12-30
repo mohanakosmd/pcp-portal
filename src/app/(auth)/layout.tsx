@@ -27,9 +27,9 @@ export default function AuthLayout({
             <span>PCP Portal</span>
           </div>
           <h1>
-            Your health information,
+            Empowering physicians
             <br />
-            shared with your doctors.
+            with connected care.
           </h1>
           <div className="auth-security">
             <div className="auth-security__icon" aria-hidden="true">
